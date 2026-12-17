@@ -1,0 +1,118 @@
+/* SILAS NORMANN — PORTFOLIO */
+
+/* 01. BASE & SHARED STYLES */
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 48px; background: #fff; color: #171717;
+  font: 15px/1.4 -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid #171717; outline-offset: 3px; }
+h1, h2 { font-weight: 400; }
+h1 { font-size: 36px; letter-spacing: -1px; }
+
+header, .footer-top, .footer-bottom, .project-navigation { display: flex; justify-content: space-between; }
+.logo p, .footer-brand p, .footer-bottom { font-size: 12px; color: #666; }
+.project p, .category, .credit, .contact-item h2 { font-size: 13px; color: #666; }
+.footer-links, .back-link, .project-navigation { font-size: 13px; }
+.logo a, .footer-brand a { letter-spacing: -0.5px; }
+.logo p, .footer-bottom p { margin: 0; }
+.project, .about-info { min-width: 0; }
+.about-page, .contact-page { min-height: 100vh; display: flex; flex-direction: column; }
+.about-layout, .contact-content { flex: 1; }
+.project-info p, .contact-intro { line-height: 1.6; }
+.footer-links a:hover, .back-link:hover, .project-navigation a:hover,
+.about-contact:hover, .contact-item a:hover { text-decoration: underline; }
+
+/* 02. HEADER & FOOTER */
+header { align-items: center; border-bottom: 1px solid #ddd; padding-bottom: 24px; }
+.logo a { font-size: 19px; }
+header nav { display: flex; gap: 24px; font-size: 14px; }
+nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+
+.site-footer { margin-top: 80px; padding-top: 24px; border-top: 1px solid #ddd; }
+.footer-top { align-items: start; }
+.footer-brand a { font-size: 18px; }
+.footer-brand p { margin: 4px 0 0; }
+.footer-links { display: flex; flex-direction: column; gap: 8px; }
+.footer-bottom { margin-top: 48px; }
+
+/* 03. PROJECT GALLERY */
+.project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 24px; }
+.project a { display: block; }
+.project h2 { font-size: 15px; margin: 10px 0 3px; }
+.project p { margin: 0; }
+.project-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #f5f5f5; }
+.project-media img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; transition: filter 0.3s ease;
+}
+.poster img { object-fit: contain; padding: 24px; }
+.greenfig-logo { background: #fff; }
+.greenfig-logo img { transform: scale(1.6); }
+.project-title {
+  position: absolute; inset: 0; display: flex; justify-content: center; align-items: center;
+  background: rgba(0, 0, 0, 0.25); color: #fff; font-size: 22px;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+}
+.project-media:hover img, .project a:focus-visible img { filter: blur(8px); }
+.project-media:hover .project-title, .project a:focus-visible .project-title { opacity: 1; }
+
+/* 04. PROJECT PAGES */
+.back-link { display: inline-block; margin: 28px 0; }
+.project-detail { display: grid; grid-template-columns: 2fr 1fr; align-items: start; gap: 48px; }
+.project-artwork { background: #f5f5f5; padding: 32px; }
+.project-artwork img, .project-artwork video { display: block; width: 100%; height: auto; max-height: 75vh; object-fit: contain; }
+.project-info h1 { margin: 0; line-height: 1.1; }
+.category { margin: 6px 0 20px; padding-bottom: 20px; border-bottom: 1px solid #ddd; }
+.credit { margin: 20px 0 0; }
+.credit + .credit { margin-top: 6px; }
+.project-navigation { margin-top: 48px; }
+
+/* 05. ABOUT */
+.about-layout {
+  display: grid; grid-template-columns: minmax(0, 760px) minmax(0, 320px);
+  align-items: start; gap: 64px; padding-top: 48px;
+}
+.about-info h1 { margin: 0 0 16px; }
+.about-info h2 { font-size: 24px; letter-spacing: -0.5px; margin: 0 0 12px; line-height: 1.25; }
+.about-info p { max-width: 680px; margin: 0 0 20px; }
+.about-background { color: #666; }
+.about-info hr { border: 0; border-top: 1px solid #ddd; margin: 0 0 20px; }
+.about-portrait { display: block; width: 100%; max-width: 320px; height: auto; }
+
+/* 06. CONTACT */
+.contact-content { padding: 48px 0; }
+.contact-content h1 { font-size: 48px; letter-spacing: -1.5px; margin: 0 0 12px; }
+.contact-intro { margin: 0 0 48px; }
+.contact-item { margin-bottom: 32px; }
+.contact-item h2 { margin: 0 0 8px; }
+.contact-item a { font-size: 32px; letter-spacing: -0.8px; overflow-wrap: anywhere; }
+
+/* 07. RESPONSIVE & ACCESSIBILITY */
+@media (hover: none) {
+  .project-media:hover img { filter: none; }
+  .project-media:hover .project-title { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .project-media img, .project-title { transition: none; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* Mobile: 700px and below */
+@media (max-width: 700px) {
+  body { padding: 20px; }
+  header { flex-direction: column; align-items: flex-start; gap: 20px; padding-bottom: 20px; }
+  h1 { font-size: 28px; }
+  .project-grid, .project-detail { grid-template-columns: 1fr; gap: 28px; }
+  .project-title { font-size: 20px; }
+  .site-footer { margin-top: 48px; padding-top: 20px; }
+  .footer-top { gap: 24px; flex-wrap: wrap; }
+  .footer-bottom { flex-direction: column; gap: 8px; margin-top: 32px; }
+  .project-artwork { padding: 20px; }
+  .project-navigation { margin-top: 32px; }
+  .about-layout { grid-template-columns: 1fr; gap: 24px; padding-top: 32px; }
+  .about-portrait { max-width: 240px; }
+  .contact-content { padding: 32px 0; }
+  .contact-content h1 { font-size: 36px; }
+  .contact-item a { font-size: 22px; letter-spacing: -0.5px; }
+  .contact-intro { margin-bottom: 36px; }
+}
